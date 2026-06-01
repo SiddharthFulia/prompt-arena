@@ -1,0 +1,6 @@
+# One prompt per line. Blank lines and lines starting with '#' are ignored.
+a slow dolly-in on a koi pond at golden hour, soft caustics, 24fps cinematic
+golden-hour koi pond, dolly-in 24fps, anamorphic lens, caustic light bouncing on the water
+koi pond at sunset, slow camera push-in, 24fps, soft golden caustics, cinematic look
+a cinematic shot of a koi pond at the golden hour, slow dolly-in, 24fps
+koi pond, dusk, dolly-in, anamorphic, soft light, cinematic
