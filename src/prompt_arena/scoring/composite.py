@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from prompt_arena.models import Variant
 from prompt_arena.scoring.auto import AutoScorer

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import typer
 from rich.console import Console
@@ -36,9 +35,9 @@ def run(
     generator: str = typer.Option("wan", "--generator", "-g", help=f"One of: {', '.join(registered_names())}."),
     out: Path = typer.Option(..., "--out", "-o", help="Output directory for this run."),
     score: str = typer.Option("auto", "--score", "-s", help="Scoring mode: auto | human | both | none."),
-    reference: Optional[Path] = typer.Option(None, "--reference", "-r", help="Reference video for similarity."),
-    endpoint: Optional[str] = typer.Option(None, "--endpoint", help="Override the generator endpoint URL."),
-    api_key: Optional[str] = typer.Option(None, "--api-key", envvar="PROMPT_ARENA_API_KEY"),
+    reference: Path | None = typer.Option(None, "--reference", "-r", help="Reference video for similarity."),
+    endpoint: str | None = typer.Option(None, "--endpoint", help="Override the generator endpoint URL."),
+    api_key: str | None = typer.Option(None, "--api-key", envvar="PROMPT_ARENA_API_KEY"),
     write_report_md: bool = typer.Option(True, "--report/--no-report", help="Write RUN_REPORT.md after run."),
 ) -> None:
     """Generate, score, and (optionally) vote on a set of prompt variants."""
@@ -78,7 +77,7 @@ def run(
 def rescore(
     run_dir: Path = typer.Argument(..., exists=True),
     score: str = typer.Option("auto", "--score", "-s"),
-    reference: Optional[Path] = typer.Option(None, "--reference", "-r"),
+    reference: Path | None = typer.Option(None, "--reference", "-r"),
 ) -> None:
     """Re-score the videos in an existing run directory."""
     storage = RunStorage(run_dir)
